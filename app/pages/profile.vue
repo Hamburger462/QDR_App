@@ -1,3 +1,5 @@
 <template>
-    This is a profile
+    <div>
+        <h2>Profile</h2>
+    </div>
 </template>

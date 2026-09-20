@@ -1,3 +1,5 @@
 <template>
-    This is a main page
+    <div>
+        <h2>Main</h2>
+    </div>
 </template>
