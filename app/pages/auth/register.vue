@@ -1,9 +1,24 @@
 <script setup lang="ts">
+import type { Register } from '~/shared/types/auth';
+
 const username = ref<string>("");
 const email = ref<string>("");
 const password = ref<string>("");
 
+const { useRegister } = useAuth();
 
+const handleSubmit = (e: Event) => {
+    e.preventDefault();
+
+    const user = {
+        username: username.value,
+        email: email.value,
+        password: password.value,
+    };
+
+    const token = useRegister(user);
+    console.log(token);
+}
 </script>
 
 <template>
@@ -23,6 +38,6 @@ const password = ref<string>("");
                 <input type="text" v-model="password">
             </label>
         </form>
-        <button>Register new user</button>
+        <button @click="handleSubmit">Register new user</button>
     </div>
 </template>
