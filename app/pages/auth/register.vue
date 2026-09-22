@@ -10,14 +10,13 @@ const { useRegister } = useAuth();
 const handleSubmit = (e: Event) => {
     e.preventDefault();
 
-    const user = {
+    const user: Register = {
         username: username.value,
         email: email.value,
         password: password.value,
     };
-
-    const token = useRegister(user);
-    console.log(token);
+    
+    useRegister(user);
 }
 </script>
 

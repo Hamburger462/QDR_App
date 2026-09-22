@@ -1,25 +1,32 @@
 import type { Login, Register } from "~/shared/types/auth";
 
 export const useAuth = () => {
-    const baseUrl = "http://localhost:5087";
-    // const baseUrl = "https://localhost:7004";
-    const useRegister = async (data: Register) => {
+    const { apiUrl } = useRuntimeConfig().public;
+
+    const { setToken } = useJWT();
+    const loading = ref<boolean>(false);
+    const useRegister = async (data: Register): Promise<void> => {
         console.log("Call made");
-        const response = await $fetch<string>(`${baseUrl}/api/auth/register`, {
+        loading.value = true;
+        const response = await $fetch<string>(`${apiUrl}/api/auth/register`, {
             method: "POST",
             body: data
         });
+        loading.value = false;
         console.log("Call ended")
-        return response;
+        setToken(response);
     }
 
     const useLogin = async (data: Login) => {
-        const response = await $fetch<string>(`${baseUrl}/api/auth/login`, {
+        loading.value = true;
+        const response = await $fetch<string>(`${apiUrl}/api/auth/login`, {
             method: "POST",
             body: data
         });
+        loading.value = false;
+        setToken(response);
         return response;
     }
 
-    return {useRegister, useLogin};
+    return {useRegister, useLogin, loading};
 }
