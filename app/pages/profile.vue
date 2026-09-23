@@ -1,6 +1,5 @@
 <script setup lang="ts">
     console.log("Profile mounted");
-    const { readToken } = useJWT();
     const { getMe, user } = useUsers();
     getMe();
 </script>

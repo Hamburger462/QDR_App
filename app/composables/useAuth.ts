@@ -17,7 +17,9 @@ export const useAuth = () => {
         setToken(response);
     }
 
-    const useLogin = async (data: Login) => {
+    const useLogin = async (data: Login): Promise<void> => {
+        console.log("Call made");
+        console.log(apiUrl)
         loading.value = true;
         const response = await $fetch<string>(`${apiUrl}/api/auth/login`, {
             method: "POST",
@@ -25,7 +27,7 @@ export const useAuth = () => {
         });
         loading.value = false;
         setToken(response);
-        return response;
+        console.log("Call ended");
     }
 
     return {useRegister, useLogin, loading};
