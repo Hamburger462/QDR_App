@@ -1,4 +1,4 @@
-import type { Login, Register } from "~/shared/types/auth";
+import type { AuthToken, Login, Register } from "~/shared/types/auth";
 
 export const useAuth = () => {
     const { apiUrl } = useRuntimeConfig().public;
@@ -8,7 +8,7 @@ export const useAuth = () => {
     const useRegister = async (data: Register): Promise<void> => {
         console.log("Call made");
         loading.value = true;
-        const response = await $fetch<string>(`${apiUrl}/api/auth/register`, {
+        const response = await $fetch<AuthToken>(`${apiUrl}/api/auth/register`, {
             method: "POST",
             body: data
         });
@@ -21,7 +21,7 @@ export const useAuth = () => {
         console.log("Call made");
         console.log(apiUrl)
         loading.value = true;
-        const response = await $fetch<string>(`${apiUrl}/api/auth/login`, {
+        const response = await $fetch<AuthToken>(`${apiUrl}/api/auth/login`, {
             method: "POST",
             body: data
         });

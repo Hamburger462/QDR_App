@@ -1,11 +1,15 @@
+import type { AuthToken } from "~/shared/types/auth";
+
 export const useJWT = () => {
-    const token = useState<string | null>("jwt", () => null);
+    const token = useCookie<AuthToken | null>("jwt", {
+        default: () => null,
+    });
     const readToken = () => {
-        return computed(() => token.value);
+        return computed(() => token.value?.token).value;
     };
 
-    const setToken = (data: string) => {
+    const setToken = (data: AuthToken) => {
         token.value = data;
     }
-    return {readToken, setToken};
+    return { readToken, setToken};
 }

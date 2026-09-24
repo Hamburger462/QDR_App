@@ -8,10 +8,10 @@ export const useUsers = () => {
     const getMe = async () => {
         const {data, error, status} = await useFetch<User>(`${apiUrl}/api/users/me`, {
             headers: {
-                "Authorization": `Bearer ${readToken().value}`
+                "Authorization": `Bearer ${readToken()}`
             }
         });
-        console.log(readToken().value)
+        console.log(readToken())
         user.value = data.value;
     }
 
