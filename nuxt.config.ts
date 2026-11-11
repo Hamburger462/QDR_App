@@ -4,7 +4,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   runtimeConfig: {
     public: {
-      apiUrl: "http://localhost:5087",
+      // apiUrl: "http://localhost:5087",
+      apiUrl: "https://localhost:7004"
     }
   }
 })

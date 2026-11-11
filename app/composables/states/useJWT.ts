@@ -8,7 +8,7 @@ export const useJWT = () => {
         return computed(() => token.value?.token).value;
     };
 
-    const setToken = (data: AuthToken) => {
+    const setToken = (data: AuthToken | null) => {
         token.value = data;
     }
     return { readToken, setToken};
