@@ -9,16 +9,24 @@ export const useJWT = () => {
 
     const setToken = (data: AuthToken | null) => {
         token.value = data;
-    }
+    };
 
     const callWithTokenAuthorization = $fetch.create({
         baseURL: apiUrl,
-        onRequest({options}) {
-            if(token){
-                options.headers = new Headers(options.headers),
-                options.headers.set("Authorizaiton", `Bearer ${token.value}`)
+        onRequest({ options }) {
+            console.log("Request environment:", {
+                server: import.meta.server,
+                client: import.meta.client,
+            });
+
+            if (token) {
+                ((options.headers = new Headers(options.headers)),
+                    options.headers.set(
+                        "Authorization",
+                        `Bearer ${token.value?.token}`,
+                    ));
             }
-        }
-    })
-    return { token, setToken, callWithTokenAuthorization};
-}
+        },
+    });
+    return { token, setToken, callWithTokenAuthorization };
+};
