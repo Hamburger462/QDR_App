@@ -1,19 +1,15 @@
-import type { AuthToken } from "~/shared/types/auth";
 import type { User } from "~/shared/types/user"
 
 export const useUsers = () => {
-    const { apiUrl } = useRuntimeConfig().public;
-    const { readToken, setToken } = useJWT();
+    const { setToken, callWithTokenAuthorization } = useJWT();
     const user = useState<User | null>("current-user");
 
-    const setMe = async (token?: AuthToken) => {
+    const setMe = async () => {
         console.log("Setting user");
         if(user.value != null) return; // Avoid calling the server when the token is already stored in a state
 
-        const data = await $fetch<User>(`${apiUrl}/api/users/me`, {
-            headers: {
-                "Authorization": `Bearer ${token?.token ?? readToken()}`
-            }
+        const data = await callWithTokenAuthorization<User>("/api/users/me", {
+            method: "GET"
         });
         console.log("User has been set");
         user.value = data ?? null;

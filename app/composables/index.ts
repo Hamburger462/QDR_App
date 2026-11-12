@@ -1,1 +1,1 @@
-export { useJWT } from "./states/useJWT"
+export { useJWT } from "./useJWT"

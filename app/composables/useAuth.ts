@@ -19,8 +19,8 @@ export const useAuth = () => {
         loading.value = false;
         console.log("Call ended");
 
-        setMe(response);
         setToken(response);
+        setMe();
         
         router.push("/");
     }
@@ -35,8 +35,8 @@ export const useAuth = () => {
         loading.value = false;
         console.log("Call ended");
         
-        setMe(response);
         setToken(response);
+        setMe();
 
         router.push("/");
     }
