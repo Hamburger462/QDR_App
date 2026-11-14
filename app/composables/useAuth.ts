@@ -20,7 +20,7 @@ export const useAuth = () => {
         console.log("Call ended");
 
         setToken(response);
-        setMe();
+        await setMe();
         
         router.push("/");
     }
@@ -36,7 +36,7 @@ export const useAuth = () => {
         console.log("Call ended");
         
         setToken(response);
-        setMe();
+        await setMe();
 
         router.push("/");
     }

@@ -1,6 +1,6 @@
 <template>
     <Header />
-    <main>
+    <main class="mx-auto">
         <slot />
     </main>
 </template>

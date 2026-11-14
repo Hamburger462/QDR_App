@@ -19,13 +19,11 @@ export const useJWT = () => {
                 client: import.meta.client,
             });
 
-            if (token) {
-                ((options.headers = new Headers(options.headers)),
-                    options.headers.set(
-                        "Authorization",
-                        `Bearer ${token.value?.token}`,
-                    ));
-            }
+            ((options.headers = new Headers(options.headers)),
+                options.headers.set(
+                    "Authorization",
+                    `Bearer ${token.value?.token}`,
+                ));
         },
     });
     return { token, setToken, callWithTokenAuthorization };

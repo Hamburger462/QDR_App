@@ -22,15 +22,13 @@ const handleSubmit = (e: Event) => {
     <div>
         <h3>Login</h3>
         <form>
-            <label name="Email">
-                <div>Email</div>
-                <input type="text" v-model="email">
-            </label>
-            <label name="Password">
-                <div>Password</div>
-                <input type="text" v-model="password">
-            </label>
+            <UFormField label="Email" name="Email">
+                <UInput type="text" v-model="email" />
+            </UFormField>
+            <UFormField label="Password" name="Password">
+                <UInput type="password" v-model="password" />
+            </UFormField>
         </form>
-        <button @click="handleSubmit">Login into an existing user</button>
+        <UButton @click="handleSubmit">Login into an existing user</UButton>
     </div>
 </template>

@@ -24,19 +24,16 @@ const handleSubmit = (e: Event) => {
     <div>
         <h3>Register</h3>
         <form>
-            <label name="username">
-                <div>Username</div>
-                <input type="text" v-model="username">
-            </label>
-            <label name="Email">
-                <div>Email</div>
-                <input type="text" v-model="email">
-            </label>
-            <label name="Password">
-                <div>Password</div>
-                <input type="text" v-model="password">
-            </label>
+            <UFormField label="Username" name="username">
+                <UInput type="text" v-model="username" />
+            </UFormField>
+            <UFormField label="Email" name="Email">
+                <UInput type="text" v-model="email" />
+            </UFormField>
+            <UFormField label="Password" name="Password">
+                <UInput type="password" v-model="password" />
+            </UFormField>
         </form>
-        <button @click="handleSubmit">Register new user</button>
+        <UButton @click="handleSubmit">Register new user</UButton>
     </div>
 </template>

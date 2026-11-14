@@ -1,6 +1,9 @@
 <script setup lang="ts">
+    definePageMeta({
+        "middleware": "auth"
+    });
     const { user, setMe, logoutMe } = useUsers();
-    setMe();
+    await callOnce("init-user", setMe);
 </script>
 
 <template>

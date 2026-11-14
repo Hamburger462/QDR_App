@@ -8,24 +8,26 @@ watch(user, () => {
 </script>
 
 <template>
-    <header>
+    <header class="mx-auto">
         <h1>Header</h1>
-        <nav>
-            <NuxtLink to="/">
+        <nav class="flex justify-between">
+            <ULink to="/">
                 Home
-            </NuxtLink>
+            </ULink>
+            <ULink to="/organizations">
+                Orgs
+            </ULink>
             <template v-if="user == null">
-                <NuxtLink to="/auth/register/">
+                <ULink to="/auth/register/">
                     Register
-                </NuxtLink>
-                <NuxtLink to="/auth/login/">
+                </ULink>
+                <ULink to="/auth/login/">
                     Login
-                </NuxtLink>
+                </ULink>
             </template>
-            <NuxtLink to="/profile/" v-else>
+            <ULink to="/profile/" v-else>
                 Profile
-            </NuxtLink>
+            </ULink>
         </nav>
-        <NavGoBackButton />
     </header>
 </template>
