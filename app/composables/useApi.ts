@@ -19,5 +19,14 @@ export const useApi = () => {
         },
     });
 
-    return {callWithTokenAuthorization};
+    const setWithTokenAuthorization = createUseFetch({
+        baseURL: apiUrl,
+        onRequest({options}){
+            if(token.value){
+                options.headers.set("Authorization", `Bearer ${token.value?.token}`)
+            }
+        }
+    })
+
+    return {callWithTokenAuthorization, setWithTokenAuthorization};
 };
