@@ -1,3 +1,5 @@
+import type { AuthToken } from "~/shared/types/auth";
+
 export const useApi = () => {
     const { apiUrl } = useRuntimeConfig().public;
     const { token } = useJWT();
@@ -19,14 +21,19 @@ export const useApi = () => {
         },
     });
 
-    const setWithTokenAuthorization = createUseFetch({
-        baseURL: apiUrl,
-        onRequest({options}){
-            if(token.value){
-                options.headers.set("Authorization", `Bearer ${token.value?.token}`)
-            }
-        }
-    })
-
-    return {callWithTokenAuthorization, setWithTokenAuthorization};
+    return {callWithTokenAuthorization};
 };
+
+export const setWithTokenAuthorization = createUseFetch(() => {
+    const {apiUrl} = useRuntimeConfig().public;
+    const token = useCookie<AuthToken | null>("jwt");
+
+    return {baseURL: apiUrl,
+    onRequest({ options }) {
+        if (token.value) {
+            const headers = new Headers(options.headers);
+            headers.set("Authorization", `Bearer ${token.value.token}`);
+            options.headers = headers;
+        }
+    }}
+});

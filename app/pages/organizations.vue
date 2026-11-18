@@ -1,6 +1,15 @@
 <script setup lang="ts">
-const { orgs, setAllOrgs } = useOrgs();
-await callOnce("init-orgs", setAllOrgs);
+import { type DataPage } from '~/shared/types/pages';
+import { type Org } from '~/shared/types/org';
+import { setWithTokenAuthorization } from '~/composables/useApi';
+
+// const { orgs, setAllOrgs } = useOrgs();
+const orgs = useState<DataPage<Org> | null>("orgs");
+const { data, error } = await setWithTokenAuthorization<DataPage<Org>>("/api/orgs", { method: "GET" });
+console.log(data.value, error.value?.statusCode, error.value?.message);
+
+orgs.value = data.value || null;
+console.log(data.value)
 </script>
 
 <template>

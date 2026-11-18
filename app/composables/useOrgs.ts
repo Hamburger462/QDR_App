@@ -1,18 +1,23 @@
 import type { Org } from "~/shared/types/org";
 import type { DataPage } from "~/shared/types/pages";
 
-export const useOrgs = () => {
-    const { callWithTokenAuthorization } = useApi();
+// export const useOrgs = () => {
+//     const { setWithTokenAuthorization } = useApi();
 
-    const orgs = useState<DataPage<Org>>("orgs");
+//     const orgs = useState<DataPage<Org>>("orgs");
 
-    const setAllOrgs = async () => {
-        const data = await callWithTokenAuthorization<DataPage<Org>>("/api/orgs", {
-            method: "GET",
-        });
+//     const setAllOrgs = async () => {
+//         const { data, pending } = await setWithTokenAuthorization<
+//             DataPage<Org>
+//         >("/api/orgs", {
+//             method: "GET",
+//         });
 
-        orgs.value = data;
-    };
+//         if(!data.value) return;
 
-    return { orgs, setAllOrgs };
-};
+//         orgs.value = data.value;
+
+//     };
+
+//     return { orgs, setAllOrgs };
+// };
