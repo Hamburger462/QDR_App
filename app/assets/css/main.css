@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+@theme {
+  --color-primary: #16865B;
+  --color-primary-hover: #116B49;
+  --color-primary-light: #E8F5EE;
+
+  --color-danger: #D94B4B;
+  --color-danger-light: #FCECEC;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F6F8F6;
+
+  --color-text: #18231E;
+  --color-muted: #64736B;
+  --color-border: #E3EAE5;
+}
