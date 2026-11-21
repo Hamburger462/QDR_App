@@ -3,6 +3,7 @@ defineProps<{
     label: string;
     type?: string;
     autocomplete?: string;
+    hint?: string;
     error?: string;
 }>();
 
@@ -25,15 +26,18 @@ defineExpose({ focus: () => input.value?.focus() });
             :type="type ?? 'text'"
             :autocomplete="autocomplete"
             :aria-invalid="error ? 'true' : undefined"
-            :aria-describedby="error ? `${id}-error` : undefined"
+            :aria-describedby="error || hint ? `${id}-message` : undefined"
             class="block w-full rounded-md border border-text/60 bg-background px-3 py-2 text-base text-text transition-colors focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary aria-invalid:border-danger sm:text-sm"
         />
         <p
             v-if="error"
-            :id="`${id}-error`"
+            :id="`${id}-message`"
             class="mt-1.5 text-sm text-[color-mix(in_srgb,var(--color-danger),black_20%)]"
         >
             {{ error }}
+        </p>
+        <p v-else-if="hint" :id="`${id}-message`" class="mt-1.5 text-sm text-muted">
+            {{ hint }}
         </p>
     </div>
 </template>

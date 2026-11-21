@@ -22,18 +22,23 @@ const handleSubmit = (e: Event) => {
 
 <template>
     <div>
-        <h3>Register</h3>
-        <form>
-            <UFormField label="Username" name="username">
-                <UInput type="text" v-model="username" />
-            </UFormField>
-            <UFormField label="Email" name="Email">
-                <UInput type="text" v-model="email" />
-            </UFormField>
-            <UFormField label="Password" name="Password">
-                <UInput type="password" v-model="password" />
-            </UFormField>
+        <h1 class="sr-only">Register</h1>
+        <form novalidate class="grid gap-4" @submit.prevent="handleSubmit">
+            <AppTextField
+                v-model="username"
+                label="Username"
+                autocomplete="username"
+                hint="At least 6 characters."
+            />
+            <AppTextField v-model="email" label="Email" type="email" autocomplete="email" />
+            <AppTextField
+                v-model="password"
+                label="Password"
+                type="password"
+                autocomplete="new-password"
+                hint="At least 8 characters."
+            />
+            <AppButton type="submit" variant="primary" class="mt-2 w-full">Register</AppButton>
         </form>
-        <UButton @click="handleSubmit">Register new user</UButton>
     </div>
 </template>

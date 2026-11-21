@@ -20,15 +20,11 @@ const handleSubmit = (e: Event) => {
 
 <template>
     <div>
-        <h3>Login</h3>
-        <form>
-            <UFormField label="Email" name="Email">
-                <UInput type="text" v-model="email" />
-            </UFormField>
-            <UFormField label="Password" name="Password">
-                <UInput type="password" v-model="password" />
-            </UFormField>
+        <h1 class="sr-only">Login</h1>
+        <form novalidate class="grid gap-4" @submit.prevent="handleSubmit">
+            <AppTextField v-model="email" label="Email" type="email" autocomplete="email" />
+            <AppTextField v-model="password" label="Password" type="password" autocomplete="current-password" />
+            <AppButton type="submit" variant="primary" class="mt-2 w-full">Login</AppButton>
         </form>
-        <UButton @click="handleSubmit">Login into an existing user</UButton>
     </div>
 </template>
