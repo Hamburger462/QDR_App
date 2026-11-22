@@ -13,11 +13,19 @@ console.log(data.value)
 </script>
 
 <template>
-    <div>
-        <h2>Organizations</h2>
+    <div class="mx-auto w-full max-w-2xl px-4 py-8 sm:py-12">
+        <h1 class="mb-6 text-2xl font-bold tracking-tight text-text">Organizations</h1>
 
-        <div v-for="org in orgs?.items">
-            {{ org.name }}
-        </div>
+        <p v-if="error" role="alert" class="rounded-md bg-danger-light px-4 py-3 text-sm text-text">
+            Couldn’t load organizations. Reload the page to try again.
+        </p>
+
+        <p v-else-if="!orgs?.items?.length" class="text-sm text-muted">No organizations yet.</p>
+
+        <ul v-else class="divide-y divide-border overflow-hidden rounded-lg border border-text/60">
+            <li v-for="org in orgs?.items" :key="org.id">
+                <OrgsOrgRow :org="org" />
+            </li>
+        </ul>
     </div>
 </template>
