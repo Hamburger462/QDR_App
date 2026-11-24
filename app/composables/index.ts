@@ -9,6 +9,7 @@ export * from "./orgs/useUpdateOrg";
 export * from "./orgs/useDeleteOrg";
 export * from "./orgs/useGetOrg";
 export * from "./orgs/useGetOrgs";
+export * from "./orgs/useGetMyOrgs";
 
 export * from "./users/useCreateUser";
 export * from "./users/useUpdateUser";
