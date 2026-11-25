@@ -8,7 +8,7 @@ useHead({ title: () => event.value?.name ?? "Event" });
 </script>
 
 <template>
-    <div class="mx-auto w-full max-w-2xl px-4 py-8 sm:py-12">
+    <div class="mx-auto w-full px-4 py-8 sm:py-12">
         <NuxtLink
             to="/"
             class="mb-4 inline-block text-sm text-primary-hover hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

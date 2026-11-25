@@ -19,7 +19,7 @@ const logout = async () => {
 </script>
 
 <template>
-    <div class="mx-auto w-full max-w-2xl px-4 py-8 sm:py-12">
+    <div class="mx-auto w-full px-4 py-8 sm:py-12">
         <div class="mb-6 flex items-center justify-between gap-4">
             <h1 class="text-2xl font-bold tracking-tight text-text">Profile</h1>
             <AppButton v-if="user" @click="logout">Log out</AppButton>

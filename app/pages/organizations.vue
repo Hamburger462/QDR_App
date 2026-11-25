@@ -13,7 +13,7 @@ console.log(data.value)
 </script>
 
 <template>
-    <div class="mx-auto w-full max-w-2xl px-4 py-8 sm:py-12">
+    <div class="mx-auto w-full px-4 py-8 sm:py-12">
         <h1 class="mb-6 text-2xl font-bold tracking-tight text-text">Organizations</h1>
 
         <p v-if="error" role="alert" class="rounded-md bg-danger-light px-4 py-3 text-sm text-text">

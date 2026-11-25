@@ -8,7 +8,7 @@ const tabInactive = "border-transparent font-medium text-muted hover:text-text";
 </script>
 
 <template>
-    <div class="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
+    <div class="mx-auto w-full px-4 py-10 sm:py-16">
         <div class="overflow-hidden rounded-lg border border-text/60">
             <nav aria-label="Account" class="grid grid-cols-2 border-b border-border bg-surface">
                 <ULink to="/auth/login/" raw :class="tab" :active-class="tabActive" :inactive-class="tabInactive">
