@@ -22,9 +22,9 @@ console.log(data.value)
 
         <p v-else-if="!orgs?.items?.length" class="text-sm text-muted">No organizations yet.</p>
 
-        <ul v-else class="divide-y divide-border overflow-hidden rounded-lg border border-text/60">
+        <ul v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <li v-for="org in orgs?.items" :key="org.id">
-                <OrgsOrgRow :org="org" />
+                <OrgsOrgCard :org="org" />
             </li>
         </ul>
     </div>
