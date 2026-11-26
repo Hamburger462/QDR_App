@@ -1,27 +1,21 @@
 <script setup lang="ts">
-// Opening /auth on its own would show an empty panel
+// Opening /auth on its own goes to the login route
 definePageMeta({ redirect: "/auth/login/" });
-
-const tab = "-mb-px border-b-2 px-4 py-3 text-center text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
-const tabActive = "border-primary bg-background font-semibold text-text";
-const tabInactive = "border-transparent font-medium text-muted hover:text-text";
 </script>
 
 <template>
-    <div class="mx-auto w-full px-4 py-10 sm:py-16">
-        <div class="overflow-hidden rounded-lg border border-text/60">
-            <nav aria-label="Account" class="grid grid-cols-2 border-b border-border bg-surface">
-                <ULink to="/auth/login/" raw :class="tab" :active-class="tabActive" :inactive-class="tabInactive">
-                    Login
-                </ULink>
-                <ULink to="/auth/register/" raw :class="tab" :active-class="tabActive" :inactive-class="tabInactive">
-                    Register
-                </ULink>
-            </nav>
+    <!-- 4rem is the height of the header -->
+    <div class="md:grid md:min-h-[calc(100dvh-4rem)] md:grid-cols-2">
+        <h1 class="sr-only">Login or register</h1>
 
-            <div class="px-6 py-6">
-                <NuxtPage />
-            </div>
+        <!-- Login comes first in the markup, so it is first on phones and in the tab order.
+             From md up it moves to the right-hand half. -->
+        <div class="flex items-center justify-center bg-background px-6 py-12 md:order-last">
+            <AuthLoginForm />
+        </div>
+
+        <div class="flex items-center justify-center bg-surface px-6 py-12">
+            <AuthRegisterForm />
         </div>
     </div>
 </template>
