@@ -6,11 +6,16 @@ const feedKey = ref(0);
 </script>
 
 <template>
-    <div class="mx-auto w-full px-4 py-8 sm:py-12">
-        <div v-if="user" class="mb-4 flex justify-end">
-            <MainEventCreateModal @created="feedKey++" />
-        </div>
+    <div class="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
+        <MainIntro>
+            <MainEventCreateModal v-if="user" @created="feedKey++" />
+        </MainIntro>
 
-        <MainEventFeed :key="feedKey" />
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <MainEventFeed :key="feedKey" />
+
+            <!-- Only from lg up: the feed never ends, so anything placed under it on a narrow screen could not be reached -->
+            <MainSidebar class=" self-start lg:sticky lg:top-24 lg:block" />
+        </div>
     </div>
 </template>
