@@ -16,7 +16,7 @@ useHead({ title: () => event.value?.name ?? "Event" });
             Back to events
         </NuxtLink>
 
-        <EventDetails v-if="event" :event="event" />
+        <MainEventDetails v-if="event" :event="event" />
 
         <div v-else role="alert" class="rounded-lg border border-border bg-surface px-5 py-6">
             <template v-if="error?.statusCode === 401">
